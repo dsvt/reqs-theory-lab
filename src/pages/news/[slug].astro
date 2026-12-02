@@ -1,0 +1,43 @@
+---
+import Layout from '@components/Layout.astro';
+import { newsItems, type NewsItem } from '@data/news';
+
+export function getStaticPaths() {
+  return newsItems.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props as { item: NewsItem };
+const dateLabel = new Date(`${item.publishedOn}T00:00:00Z`).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC'
+});
+---
+<Layout title={item.title} description={item.summary}>
+  <section class="page-hero wrap">
+    <p class="kicker"><a href="/news">News</a> · {item.category} · <time datetime={item.publishedOn}>{dateLabel}</time></p>
+    <h1 class="news-title">{item.title}</h1>
+    <p>{item.summary}</p>
+  </section>
+  <section class="section wrap news-article">
+    {item.publicationTitle && (
+      <dl class="news-record">
+        <div><dt>Publication</dt><dd>{item.publicationTitle}</dd></div>
+        {item.authors && <div><dt>Authors</dt><dd>{item.authors.join(', ')}</dd></div>}
+        {item.venue && <div><dt>Venue</dt><dd>{item.venue}</dd></div>}
+      </dl>
+    )}
+    <div class="news-body">
+      {item.body?.map((paragraph) => <p>{paragraph}</p>)}
+      {item.links && item.links.length > 0 && (
+        <p class="person-links">
+          {item.links.map((link) => (
+            <a class="text-link" href={link.href}>{link.label} <span aria-hidden="true">↗</span></a>
+          ))}
+        </p>
+      )}
+      <p><a class="text-link" href="/news"><span aria-hidden="true">←</span> All news</a></p>
+    </div>
+  </section>
+</Layout>
