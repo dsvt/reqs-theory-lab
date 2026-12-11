@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import aishaPortrait from '../assets/aisha-alqahtani.png';
+import alanoudPortrait from '../assets/alanoud-alahbabi.jpg';
 import khaledPortrait from '../assets/khaled-elbassioni.jpg';
 import mohamedPortrait from '../assets/mohamed-alremeithi.jpg';
 import syahirulPortrait from '../assets/syahirul-faiz.jpg';
@@ -81,8 +82,12 @@ export const people: Person[] = [
   {
     name: 'Alanoud Alahbabi',
     role: 'Researcher',
-    affiliation: ku,
-    bio: 'Alanoud Alahbabi is a PhD student in Computer Science at Khalifa University researching risk-constrained optimization of autonomous financial-agent populations. The work develops optimization models and algorithms that keep the aggregate risk of many interacting financial agents within explicit limits while each agent pursues its own objectives.'
+    affiliation: `${ku} · Senior Associate, Abu Dhabi Investment Authority (ADIA), Abu Dhabi, UAE`,
+    bio: 'Alanoud Alahbabi is a PhD student in Computer Science at Khalifa University researching risk-constrained optimization of autonomous financial-agent populations. The work develops optimization models and algorithms that keep the aggregate risk of many interacting financial agents within explicit limits while each agent pursues its own objectives.',
+    linkedinUrl: 'https://www.linkedin.com/in/al-anoud-al-ahbabi-446897187/',
+    image: alanoudPortrait,
+    imageAlt: 'Portrait of Alanoud Alahbabi',
+    imagePosition: '50% 38%'
   },
   {
     name: 'Heba Alrowahi',
